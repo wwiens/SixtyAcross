@@ -1,0 +1,11 @@
+{% macro sources(file, sizes) -%}
+  {% set base = url_for('static', filename='img/responsive/' ~ file.removesuffix('.png')) %}
+  <source type="image/webp" srcset="{{ base }}-960.webp 960w, {{ base }}-1920.webp 1920w" sizes="{{ sizes }}">
+{%- endmacro %}
+
+{% macro screen(file, alt, cls="") -%}
+<picture class="screen {{ cls }}">
+  {{ sources(file, '(max-width: 900px) 94vw, 620px' if 'screen-sm' in cls else '(max-width: 1312px) 94vw, 1184px') }}
+  <img class="face-img" src="{{ url_for('static', filename='img/screens/' ~ file) }}" alt="{{ alt }}" width="1920" height="480" loading="lazy">
+</picture>
+{%- endmacro %}

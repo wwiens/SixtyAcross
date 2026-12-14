@@ -1,0 +1,240 @@
+[
+  {
+    "id": "sun-arc",
+    "title": "Sun Arc",
+    "group": "Classics",
+    "version": "0.11.0-rc1",
+    "sha256": "00917ec35f3606b79886c0a24d68af1ef08bf473691cfa094811cb9fa5405748"
+  },
+  {
+    "id": "world-departures",
+    "title": "World Departures",
+    "group": "Classics",
+    "version": "0.11.0-rc1",
+    "sha256": "89f8aa408ef009e0f3875ce7adef7d57be4ef2ded08ab79f658b002cdb0bd998"
+  },
+  {
+    "id": "vesper",
+    "title": "Vesper",
+    "group": "Instruments",
+    "version": "0.7.0-rc1",
+    "sha256": "6107070ed4db008b48718f1404d3e76f6022a5fba94042617377895f880568d0"
+  },
+  {
+    "id": "broadcast",
+    "title": "Broadcast",
+    "group": "Instruments",
+    "version": "0.8.0-rc1",
+    "sha256": "b643ddf63bbdb5fb7a421568f2d6be4bc90314d2036dea655acb941a11f3ce26"
+  },
+  {
+    "id": "marantz",
+    "title": "Marantz",
+    "group": "Instruments",
+    "version": "0.7.0-rc2",
+    "sha256": "effa83e8f125021a35498933d1775fbea7299e13d794117c3cfecfcfa1640567"
+  },
+  {
+    "id": "observatory",
+    "title": "Observatory",
+    "group": "Instruments",
+    "version": "0.7.0-rc1",
+    "sha256": "bdc071b26f5afc05003fd096c69b2cf456230f502de0b04c1ce614c7d34f884c"
+  },
+  {
+    "id": "departures",
+    "title": "Departures",
+    "group": "Instruments",
+    "version": "0.7.0-rc1",
+    "sha256": "0714f5059eb4990ea357b66eda64a96a10fea296e700244119d345e60619148b"
+  },
+  {
+    "id": "letterpress",
+    "title": "Letterpress",
+    "group": "Instruments",
+    "version": "0.7.0-rc1",
+    "sha256": "6fcde4a2f6770e40219d0609e9e9cb7b7a5b0b0a0b2f929715c84e52601e64a5"
+  },
+  {
+    "id": "nixie",
+    "title": "Nixie",
+    "group": "Instruments",
+    "version": "0.7.0-rc1",
+    "sha256": "b6d1fb211b599d5ae724c25333ec79fdfcbbcc47130f96e5197352892e7972e9"
+  },
+  {
+    "id": "atelier",
+    "title": "Atelier",
+    "group": "Instruments",
+    "version": "0.7.0-rc1",
+    "sha256": "68c974428d5f1425c672f369587305ca82f250e183ac2583e453d038497725c6"
+  },
+  {
+    "id": "stillwater",
+    "title": "Stillwater",
+    "group": "Scenes",
+    "version": "0.8.0-rc1",
+    "sha256": "890cf73ff765aa800d04b57ae27832b26aaae09ef4af3784984abfa9457000e4"
+  },
+  {
+    "id": "afterglow",
+    "title": "Afterglow",
+    "group": "Scenes",
+    "version": "0.4.0-rc1",
+    "sha256": "affcf3e6f8a64d95297e4dd5a98443dc0aca7ebedd76849a499a460fda578516"
+  },
+  {
+    "id": "night-local",
+    "title": "Night Local",
+    "group": "Scenes",
+    "version": "0.4.0-rc1",
+    "sha256": "47bff40258f546d6df6d3ec8184b4d9ee8f9ddab8ba4862a3ada0b5cefd659d5"
+  },
+  {
+    "id": "blue-haven",
+    "title": "Blue Haven",
+    "group": "Scenes",
+    "version": "0.4.0-rc1",
+    "sha256": "f460587dd330b393afa913eafc36c31ec3595567e199d3ec5d385cf843fb5344"
+  },
+  {
+    "id": "alpine-rail",
+    "title": "Alpine Rail",
+    "group": "Showcase",
+    "version": "0.5.0-rc1",
+    "sha256": "e4821b97c5a6814679dea83b778b328b1fd273d0541372d25dcc9f4292f2d826"
+  },
+  {
+    "id": "orbit",
+    "title": "Orbit",
+    "group": "Showcase",
+    "version": "0.5.0-rc1",
+    "sha256": "6a5aad1d3ab833e76756ceea8f8f60d80c9007572a9a31a4100fae9d9c44e2e3"
+  },
+  {
+    "id": "pacific",
+    "title": "Pacific",
+    "group": "Showcase",
+    "version": "0.5.0-rc1",
+    "sha256": "2e0359c8276169c35bc632dad691f97d91a04c51ea1599c0774f2474944e3715"
+  },
+  {
+    "id": "the-garden",
+    "title": "The Garden",
+    "group": "Showcase",
+    "version": "0.5.0-rc1",
+    "sha256": "61d11f01bb6bb5dee566442678b078190d44c95adf2c5e0e12085b47bfc74d2c"
+  },
+  {
+    "id": "metropolis",
+    "title": "Metropolis",
+    "group": "Showcase",
+    "version": "0.5.0-rc1",
+    "sha256": "2e8e9b73d496767f0e4dc3c99f99c061164e26c434b9ae3d703a07e2a143c86e"
+  },
+  {
+    "id": "lac-argent",
+    "title": "Lac Argent",
+    "group": "Alpine",
+    "version": "0.3.0-rc1",
+    "sha256": "d207c52099a2e854a914886d98d2a9981e82e526ab08402cd480194be748223c"
+  },
+  {
+    "id": "aurum-pass",
+    "title": "Aurum Pass",
+    "group": "Alpine",
+    "version": "0.3.0-rc1",
+    "sha256": "ab0e9e5d945f5e68feb9d3fb3636e489d74f851175fdbd293cb8baf72b009987"
+  },
+  {
+    "id": "jade-tarn",
+    "title": "Jade Tarn",
+    "group": "Alpine",
+    "version": "0.3.0-rc1",
+    "sha256": "135aac22dd5714d39b6b93dacc0a18815d8dfe690412e3ab4018f370a4c1d647"
+  },
+  {
+    "id": "blue-hour",
+    "title": "Blue Hour",
+    "group": "Jazz",
+    "version": "0.3.0-rc1",
+    "sha256": "a194d32dc184fb98d6ecb6df5df332658b72f9cce401eed7ba08e3185f8ab575"
+  },
+  {
+    "id": "hot-take",
+    "title": "Hot Take",
+    "group": "Jazz",
+    "version": "0.3.0-rc1",
+    "sha256": "40954122bdb63eba7eca36b5b63e1621f8eab20581f9278c76d02cdccb6ce10b"
+  },
+  {
+    "id": "velvet-swing",
+    "title": "Velvet Swing",
+    "group": "Jazz",
+    "version": "0.3.0-rc1",
+    "sha256": "fd75b5681ab049bb9404086075c33bb68da3713fae00d39e9ec5c28444727261"
+  },
+  {
+    "id": "alpine-glow",
+    "title": "Alpine Glow",
+    "group": "Landscapes",
+    "version": "0.2.0-rc1",
+    "sha256": "3faa446848d589b36c83574dffba7be3afc0577f82a79610fa823d8333766e70"
+  },
+  {
+    "id": "last-train",
+    "title": "Last Train",
+    "group": "Landscapes",
+    "version": "0.2.0-rc1",
+    "sha256": "b95d38e3b7226f0e9738e6671c5004406db972e4582d6960312d6f8a037a9aee"
+  },
+  {
+    "id": "sail-away",
+    "title": "Sail Away",
+    "group": "Landscapes",
+    "version": "0.2.0-rc1",
+    "sha256": "cca27d6860a1c26907d01bfac6afa45939d1032f946dc73104047f74fea6d048"
+  },
+  {
+    "id": "dawn-drift",
+    "title": "Dawn Drift",
+    "group": "Landscapes",
+    "version": "0.2.0-rc1",
+    "sha256": "f9aa308bff8983c09e58fff943ed777ae22e1323f478de373918b3d39238b635"
+  },
+  {
+    "id": "northern-sky",
+    "title": "Northern Sky",
+    "group": "Minimal",
+    "version": "0.2.0-rc1",
+    "sha256": "613ddd270e1811dae8a73aa70853ecd54fb4d1b948e1a3b2979d48182f90592f"
+  },
+  {
+    "id": "city-glow",
+    "title": "City Glow",
+    "group": "Minimal",
+    "version": "0.2.0-rc1",
+    "sha256": "7105df321a455d9cf39b50f00de55efed2cd3bd17f74904ae6e11cb197578515"
+  },
+  {
+    "id": "tide",
+    "title": "Tide",
+    "group": "Minimal",
+    "version": "0.2.0-rc1",
+    "sha256": "0406e708a8fc341fa165f2e45a04f53e3a826d497f985df7daff8d7ed0a21d40"
+  },
+  {
+    "id": "embers",
+    "title": "Embers",
+    "group": "Minimal",
+    "version": "0.2.0-rc1",
+    "sha256": "365820ca4d756e23390657ed8a13df1357a26689f8753478510d52cb8dddf6bb"
+  },
+  {
+    "id": "midnight-aureole",
+    "title": "Midnight Aureole",
+    "group": "Landscapes",
+    "version": "0.7.0-rc1",
+    "sha256": "d810f6e74eb57eece4bcb1445bf33cff8ac4589a414269c8f6c987d33235980c"
+  }
+]

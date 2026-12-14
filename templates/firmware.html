@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Firmware · Sixty Across{% endblock %}
+{% from "screens.html" import screen %}
+{% block content %}
+<section class="wrap workspace">
+  <p class="eyebrow">Device software</p>
+  <h1>Update your clock</h1>
+  <div class="release-grid">
+    <div class="panel stack">
+      {% if release %}
+      <span class="eyebrow accent">ESP32-P4 · 8.8″ display</span>
+      <h2 class="h2">Version {{ release.version }}</h2>
+      <p class="body-md">Public release candidate for an existing Sixty Across clock. Private faces are excluded. Keep a copy of your previous firmware.</p>
+      <a class="btn btn-primary" href="{{ url_for('firmware_file') }}" download>Download .bin · {{ release.size }}</a>
+      <details><summary>Verify download · SHA-256</summary><code>{{ release.digest }}</code></details>
+      <h3 class="h3" id="storage">Face storage</h3>
+      <p class="card-text">11 built-in faces and up to 11 custom slots. Older clocks keep their three slots after a Wi-Fi update. Back up your clock before a USB storage upgrade. Artwork and motion need the artwork partition.</p>
+      <p class="card-text">Check <strong>Settings → Software</strong> for artwork support. Pair in <a href="/faces">the face library</a> to see your slots and back up a face before replacing it.</p>
+      <p class="card-text"><a href="/faces">Downloadable classics</a> include Sun Arc and World Departures. Both require 0.11.0-rc1. Earlier face formats still work.</p>
+      <details>
+        <summary>Face compatibility</summary>
+        <p class="card-text">Instruments need 0.7 or later, motion effects need 0.8 and workday displays need 0.10. Check the minimum version shown on each download. This release removes Sun Arc, World Departures and Pixel Run from the built-in list.</p>
+      </details>
+      {% else %}
+      <h2 class="h3">No firmware available yet</h2>
+      {% endif %}
+      <p class="card-text">Setting up a blank board? Follow the <a href="{{ site.repo_url }}#set-up-on-the-esp32-p4-board">USB build and flash guide</a>.</p>
+    </div>
+    <div class="stack install">
+      <h2 class="h3">Install over Wi-Fi</h2>
+      <figure class="figure">
+        {{ screen("08c_software.png", "Software with face pairing on the left and the installer QR code in the middle", "screen-sm") }}
+        <figcaption class="fig-text">Example screen. Use the address on your own clock.</figcaption>
+      </figure>
+      <ol>
+        <li>Download the firmware to a phone or computer on the same Wi-Fi network as the clock.</li>
+        <li>On the clock, swipe up and choose <strong>Software</strong>. Scan the manual installer QR code or open the address shown with <code>http://</code>. The amber pairing code is for the face library. Leave that screen open.</li>
+        <li>In the firmware section, select the downloaded <strong>.bin</strong> file and choose <strong>Install</strong>. Keep power connected while the screen goes dark and the clock restarts.</li>
+        <li>After Wi-Fi reconnects, check the version under <strong>Settings → Software</strong>.</li>
+      </ol>
+      <a class="accent" href="{{ url_for('library') }}">Browse clock faces →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

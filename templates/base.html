@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Sixty Across — see the whole day, not just the time{% endblock %}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://sixtyacross.com{{ url_for('static', filename='img/social.png') }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sixty Across above the Spectrum Ruler clock face at 2:45 PM">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f5ee">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ url_for('static', filename='favicon-32.png') }}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/downloads.css') }}">
+</head>
+{% macro brand(width, height) -%}
+  <a href="{{ url_for('home') }}" class="wordmark">
+    <picture>
+      {% if width == 180 %}
+      <source media="(max-width: 560px) and (max-resolution: 2dppx)" srcset="{{ url_for('static', filename='img/sixty-across-560.png') }}">
+      {% endif %}
+      <source media="(max-resolution: 2dppx)" srcset="{{ url_for('static', filename='img/sixty-across-' ~ width * 4 ~ '.png') }}">
+      <img src="{{ url_for('static', filename='img/sixty-across.svg', v=2) }}" width="{{ width }}" height="{{ height }}" alt="Sixty Across">
+    </picture>
+  </a>
+{%- endmacro %}
+<body class="site-page">
+  <header class="wrap site-header">
+    {{ brand(180, 46) }}
+    <nav class="nav-links" aria-label="Main">
+      {% for endpoint, label in nav %}
+      <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="wrap site-footer">
+    {{ brand(140, 36) }}
+    <nav aria-label="More from Sixty Across">
+      <a href="/#privacy">Privacy</a>
+      <a href="/firmware">Firmware</a>
+      <a href="/faces">Faces</a>
+    </nav>
+    <span class="face-label">{% if site.repo_url %}<a href="{{ site.repo_url }}" class="footer-link">GitHub</a> · {% endif %}{{ site.tagline }} · Fonts under the SIL Open Font License</span>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,87 @@
+.release-grid .install {min-width:0}
+.release-grid .install .screen {width:100%}
+.workspace {padding-top:44px}
+.workspace h1 {font:300 clamp(48px,5vw,76px)/1 var(--font-display); margin:12px 0 32px}
+.release-grid {display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 5fr); gap:24px}
+.panel {padding:30px; background:var(--surface); border:1px solid var(--line); border-radius:20px}
+.workspace button, .workspace summary, .workspace input[type=range], .workspace input[type=color] {cursor:pointer}
+.workspace button,.workspace input,.workspace textarea,.workspace select {font:inherit; accent-color:var(--accent)}
+.workspace button:disabled {opacity:.6; cursor:wait}
+.workspace .btn-primary {border:0}
+.workspace label, .workspace summary, .workspace [role=status] {font-size:14px; color:var(--ink-muted)}
+.workspace [role=status] {color:var(--accent); line-height:1.5}
+.workspace [role=status]:empty {display:none}
+.workspace code {display:block; overflow-wrap:anywhere; margin-top:12px}
+.workspace input:not([type=range],[type=checkbox],[type=file]),.workspace select,.workspace textarea {
+  display:block; width:100%; padding:10px; border-radius:9px; border:1px solid #a4b4ad;
+  background:var(--bg); color:var(--ink); min-height:42px; margin-top:7px; resize:vertical}
+.workspace input[type=color] {padding:4px}
+.control-row label {flex:1; min-width:0}
+.library-title {display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.install {padding:20px; max-width:760px; line-height:1.65; color:var(--ink-muted)}
+.install strong,.install h2 {color:var(--ink); font-weight:500}
+.install ol {margin:0; padding-left:22px}
+.install li {padding:8px 0 8px 8px}
+.install li::marker {color:var(--accent)}
+#transfer {width:min(580px,94%); max-height:92dvh; overflow:auto; padding:clamp(16px,4vw,26px); background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:22px}
+#transfer::backdrop {background:rgb(0 0 0 / 70%)}
+#transfer .h3 {font-size:24px}
+#transfer .card-text,#transfer #send-connected,#slot-count {font-size:13px; line-height:1.45; color:var(--ink-muted)}
+#transfer .card-text strong {color:var(--ink)}
+#transfer .send-design {border-left:3px solid var(--accent); padding-left:12px}
+#send-name {font-size:17px; color:var(--accent)}
+#send-pin {letter-spacing:.28em}
+#manual-send summary {color:var(--ink-muted)}
+#manual-send[open] summary {margin-bottom:8px}
+#manual-send a {margin-top:12px}
+#send-host {margin-right:auto; color:var(--ink)}
+#send-slots {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+#send-slots label {display:flex;align-items:center;gap:10px;cursor:pointer;min-height:43px;
+  border-radius:9px;border:1px solid #a4b4ad;padding:8px 12px;background:var(--bg);color:var(--ink)}
+#send-slots input[type=radio] {width:16px;height:16px;min-height:0;margin:0;flex:none;cursor:pointer}
+#send-slots small {font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-muted)}
+#send-slots .empty {border-style:dashed;color:var(--ink-muted)}
+#send-slots label:has(:checked) {border:1px solid var(--accent);background:#d9eee6;color:var(--accent)}
+#send-slots label:has(:focus-visible) {outline:2px solid var(--accent);outline-offset:2px}
+#send-slots label:hover {border-color:var(--accent)}
+#send-actions {gap:8px}
+#transfer #slot-note.warning {color:var(--accent)}
+#transfer #slot-note:empty {display:none}
+@media (max-width:520px) {
+  #send-slots {grid-template-columns:1fr;max-height:34dvh;overflow:auto;padding:4px}
+  #send-host {width:100%}
+}
+#transfer .btn {width:100%}
+.workspace [hidden] {display:none}
+.workspace h1 {letter-spacing:-.045em;margin-bottom:20px}
+.workspace > .card-text {margin-top:6px}
+.control-row {display:flex;gap:16px;align-items:end}
+.filters {margin:32px 0 24px;padding-block:18px;border-block:1px solid var(--line)}
+.filters label {max-width:380px}
+.filters #count {margin-left:auto;align-self:center;font-weight:600}
+.gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 32px}
+.gallery article {scroll-margin:36px}
+.gallery article:target {outline:2px solid var(--accent);outline-offset:10px;border-radius:12px}
+.gallery img {width:100%;height:auto;display:block;background:#142322;border-radius:12px;margin-bottom:16px}
+.gallery h2 {letter-spacing:-.03em}
+.gallery .actions {margin-top:16px;flex-direction:row;gap:8px}
+.workspace .btn-sm {font:500 14px var(--font-sans);padding-inline:16px}
+.workspace summary {font-weight:600;padding-block:12px;color:var(--accent)}
+.workspace details p {line-height:1.6}
+.instructions,#history {margin-top:36px;border-top:1px solid var(--line)}
+#backups>div {display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+#transfer button:not(.btn),#backups button {border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px;border-radius:24px;font-size:14px}
+#transfer input:not([type=radio]) {font-size:16px}
+.release-grid {margin-top:40px}
+.release-grid .panel h2 {font-size:clamp(28px,3vw,42px);overflow-wrap:anywhere}
+@media(max-width:900px){
+  .release-grid,.gallery {grid-template-columns:1fr}
+  .panel,.install {padding:20px}
+}
+@media(max-width:560px){
+  .control-row {flex-wrap:wrap;gap:10px}
+  #transfer .control-row label {flex-basis:100%}
+  .filters #count {width:100%}
+  .workspace .btn-sm {font-size:13px;padding-inline:12px}
+  .install {padding:8px 0}
+}

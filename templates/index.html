@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+
+{% from "screens.html" import screen, sources %}
+
+{% block content %}
+
+<!-- HERO -->
+<section id="top" class="wrap hero">
+  <div class="hero-copy">
+    <span class="eyebrow">An 8.8-inch day clock</span>
+    <h1 class="hero-h1">See the whole day,<br><em>not just the time.</em></h1>
+  </div>
+  <div class="hero-intro stack">
+    <p class="lead">Sixty Across lays out your schedule from morning to midnight. See where you are in your day and how long you have until the next event.</p>
+    <div class="actions">
+      <a href="/faces" class="btn btn-primary">Browse faces →</a>
+      <a href="/firmware" class="btn btn-secondary">Get firmware</a>
+    </div>
+  </div>
+</section>
+
+<!-- HERO SCREEN: cycles through the faces -->
+<section class="hero-screen-section" aria-label="Faces preview">
+  <div class="hero-screen-inner">
+    <div class="hero-screen" role="button" tabindex="0" aria-label="Show next clock face" data-hero data-cycle-seconds="5">
+      {% for f in hero_faces %}
+      <picture>
+      {{ sources(f.img, "(max-width: 1560px) 92vw, 1440px") }}
+      <img class="face-img hero-img{% if loop.first %} is-active{% endif %}"
+           src="{{ url_for('static', filename='img/screens/' ~ f.img) }}"
+           alt="{{ f.name }} face" width="1920" height="480"
+           data-name="{{ f.name }}" fetchpriority="{{ 'high' if loop.first else 'low' }}"{% if not loop.first %} aria-hidden="true"{% endif %}>
+      </picture>
+      {% endfor %}
+    </div>
+    <div class="hero-meta">
+      <div class="face-caption">
+        <span data-face-count>01 / {{ hero_faces|length }}</span>
+        <span data-hero-name>{{ hero_faces[0].name }}</span>
+      </div>
+      <div class="dots" role="group" aria-label="Choose a face">
+        {% for f in hero_faces %}
+        <button type="button" class="dot{% if loop.first %} is-active{% endif %}" data-dot="{{ loop.index0 }}" aria-label="Show {{ f.name }}" aria-current="{{ 'true' if loop.first else 'false' }}"></button>
+        {% endfor %}
+      </div>
+      <div class="carousel-controls">
+        <button type="button" data-step="-1" aria-label="Previous face"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" data-cycle aria-label="Pause slideshow"><svg viewBox="0 0 24 24"><path class="pause" d="M9 5v14M15 5v14"/><path class="play" d="m8 5 10 7-10 7z"/></svg></button>
+        <button type="button" data-step="1" aria-label="Next face"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE DAY AS A LINE -->
+<section id="line" class="section wrap">
+  <div class="split">
+    <div class="stack split-a">
+      <span class="eyebrow">The day as a line</span>
+      <h2 class="h2">A clock that shows where you are in the day.</h2>
+      <p class="body-lg muted">From 6:00 AM to midnight, a green dot tracks the time. Blue strips mark your appointments. Drag along the line to try a sample day.</p>
+    </div>
+    <div class="split-b day-demo" data-now>
+      <div class="card day-card">
+        <div class="day-card-head">
+          <button type="button" class="live-time" data-live disabled>Local time</button>
+          <span class="now-time"><span data-now-time>4:45</span><span class="now-mer" data-now-mer>PM</span></span>
+        </div>
+        <div class="ticks">
+          {% for tick in ["6 AM","9","Noon","3","6","9","Midnight"] %}
+          <span style="--tick:{{ loop.index0 }}">{{ tick }}</span>
+          {% endfor %}
+        </div>
+        <div class="track">
+          <div class="track-fill" data-now-fill style="width: 59.72%"></div>
+          <input type="range" min="360" max="1439" value="1005" aria-label="Sample time of day" data-time-slider>
+          <div class="event" data-physio style="left: 5.56%; width: 5.56%"></div>
+          <div class="event-label" style="left: 5.6%">Physio</div>
+          <div class="event" style="left: 88.9%; width: 11.1%"></div>
+          <div class="event-label event-label-next" style="right: 0">Night shift</div>
+        </div>
+      </div>
+      <div class="grid grid-3 stats">
+        <div class="stat"><span class="stat-value" data-now-past>60%</span><span class="stat-note">of the day since 6 AM</span></div>
+        <div class="stat"><span class="stat-value" data-event>Night shift</span><span class="stat-note" data-event-info>is next, at 10:00 PM</span></div>
+        <div class="stat"><span class="stat-value" data-now-until>5h 15m</span><span class="stat-note" data-event-action>until it starts</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="downloads" class="section wrap">
+  <div class="library-feature split split-center">
+    <div class="stack split-a">
+      <span class="eyebrow">Face library</span>
+      <h2 class="h2">Find a face for your day.</h2>
+      <p class="body-lg muted">Choose a design and send it to your clock over Wi-Fi. Switch between your favorites with a swipe.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/faces">Browse all faces →</a>
+      </div>
+    </div>
+    <div class="library-examples split-b-wide">
+      <div class="example-picker" role="group" aria-label="Preview downloadable faces">
+        {% for name, file, description in featured %}
+        <button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-example="{{ loop.index0 }}">{{ name }}</button>
+        {% endfor %}
+      </div>
+      {% for name, file, description in featured %}
+      <figure class="figure" data-feature{% if not loop.first %} hidden{% endif %}>
+        {{ screen(file, name, "screen-sm") }}
+        <figcaption>
+          <span class="fig-text">{{ description }}</span>
+          <a href="/faces#{{ name|lower }}">Get {{ name }} ↗</a>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- FACES -->
+<section id="faces" class="section wrap">
+  <div class="section-head split-head">
+    <div class="stack narrow">
+      <span class="eyebrow">The faces</span>
+      <h2 class="h2">Eleven built-in faces. Room for eleven more.</h2>
+    </div>
+    <p class="muted side-note">Swipe between the built-in designs or add a <a href="/faces">downloadable face</a>. Older clocks have three custom slots until the <a href="/firmware#storage">USB storage upgrade</a>.</p>
+  </div>
+  <div class="grid grid-2 faces-grid">
+    {% for f in faces %}
+    <figure class="figure">
+      {{ screen(f.img, f.name ~ " face", "screen-lg" if loop.last else "screen-sm") }}
+      <figcaption>
+        <span class="fig-title">{{ f.name }}</span>
+        <span class="fig-text">{{ f.text }}</span>
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section id="calendar" class="section wrap">
+  <div class="stack section-head intro">
+    <span class="eyebrow">Your calendar on it</span>
+    <h2 class="h2">Your schedule, on the line.</h2>
+    <p class="body-lg muted">Link up to three Google calendars. The clock checks the week ahead and shows timed events in each calendar’s colour on faces with a timeline.</p>
+  </div>
+  {{ screen("08b_calendar.png", "The Calendar screen, showing one linked calendar and a QR code for linking another", "screen-lg block-gap") }}
+  <div class="grid grid-4">
+    {% for s in calendar_steps %}
+    <div class="card card-sm">
+      {% if s.num %}<span class="step-num">{{ s.num }}</span>{% else %}<span class="eyebrow">{{ s.label }}</span>{% endif %}
+      <span class="card-title">{{ s.title }}</span>
+      <span class="card-text">{{ s.text }}</span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="split split-center reminders">
+    <div class="stack split-a tight">
+      <span class="eyebrow">Reminders</span>
+      <h3 class="h3">Add your own, right on the clock.</h3>
+      <p class="muted body-md">In Settings, open Reminders and drag across the day to choose a time. Pick a label, a colour and a repeat schedule. Tap an alert to dismiss it.</p>
+    </div>
+    <div class="stack split-b-wide tight">
+      {{ screen("09_add_reminder.png", "Adding a reminder by dragging across the day", "screen-sm") }}
+      {{ screen("19_alert_banner.png", "A reminder to water the plants on the Glow Columns face", "screen-sm") }}
+    </div>
+  </div>
+</section>
+
+<!-- DAY AND NIGHT -->
+<section id="night" class="section night">
+  <div class="night-band">
+    <div class="wrap">
+      <div class="stack section-head intro night-head">
+        <span class="face-label night-label">Day and night</span>
+        <h2 class="h2">Calm at night. Bright in the morning.</h2>
+        <p class="body-lg muted">At 10:00 PM, Nightstand takes over. Tap to cycle through 10%, 25% and 50% brightness. Set a light alarm to wake up to a bright “Good morning” with no sound.</p>
+      </div>
+      <div class="grid grid-2 night-grid">
+        <figure class="figure">
+          {{ screen("16_nightstand.png", "The Nightstand face: red time on black with the alarm marked", "screen-sm screen-night") }}
+          <figcaption>
+            <span class="fig-title">Nightstand · From 10:00 PM</span>
+            <span class="fig-text">Red on black, dim enough to sleep beside.</span>
+          </figcaption>
+        </figure>
+        <figure class="figure">
+          {{ screen("14_alarm.png", "The Good morning light alarm at full brightness", "screen-sm screen-night") }}
+          <figcaption>
+            <span class="fig-title">Good morning · at your alarm time</span>
+            <span class="fig-text">Full brightness, no sound. Then the day face comes back.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMPLE TO LIVE WITH -->
+<section id="simple" class="section wrap">
+  <div class="stack section-head intro">
+    <span class="eyebrow">Simple to live with</span>
+    <h2 class="h2">Control the clock with a touch.</h2>
+  </div>
+  <div class="grid grid-4 block-gap">
+    {% for g in gestures %}
+    <div class="card card-sm gesture">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="{{ g.path }}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="eyebrow">{{ g.label }}</span>
+      <span class="gesture-does">{{ g.does }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {{ screen("08_settings.png", "Settings with controls for reminders, clock faces, world clocks and software", "screen-lg block-gap") }}
+  <div class="grid grid-2 grid-gap-24">
+    <div class="card card-lg">
+      <span class="eyebrow">Setup</span>
+      <span class="card-title-lg">Done on the clock itself.</span>
+      <span class="card-text-lg">A welcome screen, a list of nearby Wi-Fi networks, an on-screen keyboard and a time-zone picker. No phone app, no account. Time comes from the internet once it's online, or set it by hand.</span>
+    </div>
+    <div class="card card-lg">
+      <span class="eyebrow">Updates over Wi-Fi</span>
+      <span class="card-title-lg"><a href="/firmware">Install a firmware update.</a></span>
+      <span class="card-text-lg">A new version runs on trial first. If it doesn't start properly or can't reconnect to Wi-Fi within three minutes, the clock goes back to the last good version on its own.</span>
+      <span class="status-ok"><span class="status-dot"></span>Automatic rollback</span>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap split split-center">
+  <div class="stack split-a">
+    <span class="eyebrow">Focus timer</span>
+    <h2 class="h2">Time for one thing.</h2>
+    <p class="body-lg muted">Swipe down to start a focus session. Choose 25 or 50 minutes of work. The clock marks breaks with a quiet banner and keeps your place in the day.</p>
+  </div>
+  <div class="stack split-b-wide tight">
+    {{ screen("focus-start.png", "Classic and Deep work focus timer presets", "screen-sm") }}
+    {{ screen("focus-line.png", "A running focus session with work and break intervals", "screen-sm") }}
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section id="privacy" class="section wrap">
+  <div class="split">
+    <div class="stack split-a">
+      <span class="eyebrow">Private by design</span>
+      <h2 class="h2">Your calendar stays on your clock.</h2>
+    </div>
+    <dl class="split-b-privacy rows">
+      {% for k, v in privacy %}
+      <div class="row"><dt class="eyebrow row-key">{{ k }}</dt><dd class="row-val">{{ v }}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section id="specs" class="section wrap">
+  <div class="stack section-head specs-head">
+    <span class="eyebrow">Hardware and specs</span>
+    <h2 class="h2">Two off-the-shelf parts.</h2>
+  </div>
+  <dl class="grid grid-2 specs">
+    {% for row in specs %}
+    <div class="row spec-row"><dt class="eyebrow row-key">{{ row[0] }}</dt><dd class="row-val">{% if row[2] %}<a href="{{ row[2] }}">{{ row[1] }}</a>{% else %}{{ row[1] }}{% endif %}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+
+<!-- CTA -->
+<section id="get" class="section wrap">
+  <div class="cta">
+    <div class="cta-bars" data-bars aria-hidden="true">
+      {% for i in range(48) %}<span class="bar"></span>{% endfor %}
+    </div>
+    <div class="cta-body">
+      <div class="stack narrow">
+        <h2 class="cta-title">Time, laid out.</h2>
+        <p class="body-lg muted">Build one from a Waveshare 8.8-inch panel and an ESP32-P4 kit.{% if site.cta_text %} {{ site.cta_text }}{% endif %}</p>
+      </div>
+      <div class="actions">
+        <a href="/firmware" class="btn btn-primary">Get firmware</a>
+        {% if site.repo_url %}<a href="{{ site.repo_url }}" class="btn btn-tertiary">View on GitHub</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+{% endblock %}

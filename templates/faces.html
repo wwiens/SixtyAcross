@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Face library · Sixty Across{% endblock %}
+{% block content %}
+<section class="wrap workspace">
+  <p class="eyebrow">Downloads</p>
+  <h1>Face library</h1>
+  <p class="body-md">Send a face over Wi-Fi or save the file for manual installation.</p>
+  <p class="card-text">Pairing requires <a href="/firmware">firmware</a> 0.6 or later. Previews show sample times.</p>
+  <div class="control-row filters" hidden>
+    <label>Search<input type="search" id="search" placeholder="Find a face"></label>
+    <label>Collection<select id="group"><option value="">All collections</option>
+      {% for group in groups %}<option>{{ group }}</option>{% endfor %}
+    </select></label>
+    <span id="count" role="status"></span>
+  </div>
+  <div class="gallery">
+    {% for face in items %}
+    <article id="{{ face.id }}" data-group="{{ face.group }}">
+      <img src="{{ "/faces/" if face.group == "Private" else "/static/faces/" }}{{ face.id }}.webp" alt="{{ face.title }} preview" width="1280" height="320" {% if loop.index > 4 %}loading="lazy"{% endif %}>
+      <h2 class="h3">{{ face.title }}</h2>
+      <p class="card-text">{{ face.group }} · Firmware {{ face.version }}+</p>
+      <div class="actions">
+        <button class="btn btn-sm btn-primary" data-digest="{{ face.sha256 }}" hidden>Send to clock</button>
+        <a class="btn btn-sm btn-secondary" href="{{ url_for('face_file', slug=face.id) }}" download>Download .ltface</a>
+      </div>
+      <p role="status"></p>
+    </article>
+    {% endfor %}
+  </div>
+  <details class="instructions">
+    <summary>How to install a downloaded file</summary>
+    <p>Open Settings → Software on your clock. On the same Wi-Fi, scan the installer QR code or open the displayed address. Choose your .ltface file, check the slot and select Install face. Manual installs skip automatic backups.</p>
+  </details>
+  <details id="history" hidden><summary>Backups in this browser</summary><div id="backups"></div></details>
+  <dialog id="transfer" aria-labelledby="wifi-title">
+    <div class="stack tight">
+      <div class="library-title">
+        <h2 class="h3" id="wifi-title">Send to clock</h2>
+        <button type="button" id="cancel">Close</button>
+      </div>
+      <div class="send-design">
+        <strong id="send-name"></strong>
+        <p class="card-text" id="required"></p>
+      </div>
+      <form id="send-pair" class="stack tight">
+        <p class="card-text">On the same Wi-Fi, open <strong>Settings → Software</strong> on the clock. Enter the address and the code on the amber panel to see your slots.</p>
+        <div class="control-row">
+          <label>Clock address<input id="address" required placeholder="192.168.1.50" autocomplete="off" spellcheck="false"></label>
+          <label>Six-digit pairing code<input id="send-pin" type="password" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" autocomplete="off" required></label>
+        </div>
+        <button type="submit" class="btn btn-primary">Pair and show slots</button>
+        <p class="card-text">Allow the pairing window to open, then return here. Keep both the window and Software open.</p>
+        <details id="manual-send">
+          <summary>Manual installer without pairing</summary>
+          <p class="card-text">Enter the address above, then choose a slot on the clock’s installer page. Manual installs skip automatic backups.</p>
+          <a class="btn btn-secondary" rel="noopener noreferrer" target="_blank" id="continue" hidden>Open clock installer ↗</a>
+        </details>
+      </form>
+      <div id="send-connected" class="library-title" hidden>
+        <span id="send-host"></span>
+        <button type="button" id="send-sync">Refresh slots</button>
+        <button type="button" id="send-disconnect">Disconnect</button>
+      </div>
+      <div id="send-picker" hidden>
+        <div class="library-title">
+          <strong id="slot-heading">Choose a slot</strong>
+          <span id="slot-count"></span>
+        </div>
+        <div id="send-slots" role="radiogroup" aria-labelledby="slot-heading"></div>
+      </div>
+      <p id="target-note" role="status"></p>
+      <div id="send-actions" class="stack tight" hidden>
+        <p class="card-text" id="slot-note"></p>
+        <button type="button" class="btn btn-primary" id="send-install" disabled>Choose a slot</button>
+      </div>
+    </div>
+  </dialog>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/transfer.js" defer></script>
+<script src="/static/js/device.js" defer></script>
+<script src="/static/js/library.js" defer></script>
+{% endblock %}
