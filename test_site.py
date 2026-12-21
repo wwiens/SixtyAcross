@@ -11,8 +11,23 @@ class SiteTests(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
 
+    GUIDE = ("/", "/parts", "/code", "/print", "/assembly", "/help")
+    LEGACY = ("/faces", "/firmware")
+
+    def test_guide_hides_legacy_urls(self):
+        for path in self.GUIDE:
+            page = self.client.get(path)
+            self.assertEqual(page.status_code, 200, path)
+            for link in re.findall(r'(?:src|href)="([^"]*)"', page.text):
+                self.assertFalse(link.startswith(self.LEGACY), (path, link))
+            self.assertNotIn("X-Robots-Tag", page.headers)
+        for path in self.LEGACY + ("/firmware/download", "/faces/" + catalogue[0]["id"] + ".ltface"):
+            with self.client.get(path) as response:
+                self.assertEqual(response.status_code, 200, path)
+                self.assertEqual(response.headers["X-Robots-Tag"], "noindex")
+
     def test_pages(self):
-        for path in ("/", "/faces", "/firmware"):
+        for path in self.GUIDE + self.LEGACY:
             page = self.client.get(path)
             self.assertEqual(page.status_code, 200)
             self.assertNotIn("/studio", page.text)

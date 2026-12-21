@@ -1,0 +1,65 @@
+/* Build guide pages: parts, code, 3D print, assembly, help. */
+.site-header { flex-wrap: wrap; }
+.guide { max-width: 880px; padding-top: clamp(40px, 5vw, 72px); }
+.guide-head { display: flex; flex-direction: column; gap: 18px; margin-bottom: 56px; }
+.guide-head .eyebrow { color: var(--accent); font-weight: 600; }
+.guide-head h1 { font: 400 clamp(38px, 5vw, 64px)/1.02 var(--font-display); letter-spacing: -.04em; }
+.guide h2 { font: 400 clamp(26px, 2.6vw, 34px)/1.15 var(--font-display); letter-spacing: -.02em; margin: 64px 0 18px; scroll-margin-top: 24px; }
+.guide h3 { font-size: 18px; line-height: 26px; font-weight: 600; margin: 32px 0 8px; }
+.guide p, .guide li { font-size: 17px; line-height: 28px; }
+.guide p + p { margin-top: 14px; }
+.guide ul, .guide ol { padding-left: 22px; margin: 12px 0; }
+.guide li + li { margin-top: 6px; }
+.guide code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface-raised); padding: 2px 6px; border-radius: 6px; }
+.guide pre { background: #14201f; color: #e8efe9; border-radius: 14px; padding: 18px 20px; overflow-x: auto; margin: 14px 0; }
+.guide pre code { background: none; padding: 0; color: inherit; font-size: 14px; line-height: 22px; }
+.guide .screen { margin: 20px 0; }
+
+.callout { border: 1px solid var(--line); border-left: 4px solid #df562e; background: var(--surface); border-radius: 12px; padding: 18px 20px; margin: 20px 0; }
+.callout strong { display: block; margin-bottom: 4px; }
+.callout-soon { border-left-color: var(--accent); }
+
+/* Numbered steps */
+.steps { list-style: none; padding: 0 !important; counter-reset: step; display: flex; flex-direction: column; gap: 16px; }
+.steps > li { counter-increment: step; position: relative; padding: 22px 24px 22px 80px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; margin: 0 !important; }
+.steps > li::before { content: counter(step); position: absolute; left: 24px; top: 16px; font: 300 36px/1 var(--font-display); color: var(--accent); }
+.steps > li > strong:first-child { display: block; font-size: 18px; margin-bottom: 4px; }
+
+/* Parts table */
+.bom { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 16px; line-height: 24px; }
+.bom th { text-align: left; font: 600 12px var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-muted); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.bom td { vertical-align: top; padding: 16px 12px 16px 0; border-bottom: 1px solid var(--line); }
+.bom td:first-child { font-weight: 500; width: 34%; }
+.bom td.qty { white-space: nowrap; color: var(--ink-muted); width: 1%; }
+.bom .tbc { color: #b2421f; }
+
+/* Build overview cards on the home page */
+.build-steps { counter-reset: build; }
+.build-step { counter-increment: build; text-decoration: none; color: var(--ink); transition: border-color .15s; }
+.build-step:hover { border-color: var(--accent); color: var(--ink); }
+.build-step .step-num::before { content: counter(build); }
+.build-step .more { margin-top: auto; font-size: 14px; color: var(--accent); }
+.grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+
+/* Previous / next */
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--line); }
+.pager a { display: flex; flex-direction: column; gap: 2px; text-decoration: none; min-height: 44px; }
+.pager a span { font-size: 13px; color: var(--ink-muted); letter-spacing: .06em; text-transform: uppercase; }
+.pager a strong { font-size: 18px; font-weight: 500; }
+.pager .next { text-align: right; margin-left: auto; }
+
+.faq dt { font-weight: 600; font-size: 17px; margin-top: 28px; }
+.faq dd { margin: 6px 0 0; font-size: 17px; line-height: 28px; color: var(--ink-muted); }
+
+@media (max-width: 1120px) { .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .grid-5 { grid-template-columns: minmax(0, 1fr); }
+  .steps > li { padding: 56px 18px 18px; }
+  .steps > li::before { left: 18px; top: 14px; font-size: 30px; }
+  .bom, .bom tbody, .bom tr, .bom td { display: block; width: auto !important; }
+  .bom thead { display: none; }
+  .bom tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .bom td { border: 0; padding: 2px 0; }
+}
+.h2-link { display: block; margin-top: 12px; font: 500 16px/24px var(--font-sans); letter-spacing: 0; color: var(--accent); text-decoration: none; }

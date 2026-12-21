@@ -1,0 +1,48 @@
+{% extends "guide.html" %}
+{% block title %}Parts list · Sixty Across{% endblock %}
+{% block heading %}Parts list{% endblock %}
+{% block intro %}Sixty Across is built from two off-the-shelf Waveshare boards. There's no soldering and no custom circuit board.{% endblock %}
+
+{% block guide %}
+<h2 id="bom">What to buy</h2>
+<p>This is the recommended build, on the ESP32-P4 kit. It gets everything: Wi-Fi setup from the touchscreen, Google calendars and updates over Wi-Fi.</p>
+<table class="bom">
+  <thead><tr><th>Part</th><th>Qty</th><th>Notes</th></tr></thead>
+  <tbody>
+  {% for name, qty, notes, link in parts %}
+    <tr>
+      <td>{% if link %}<a href="{{ link }}">{{ name }}</a>{% else %}{{ name }}{% endif %}</td>
+      <td class="qty{% if qty == 'To be confirmed' %} tbc{% endif %}">{{ qty }}</td>
+      <td>{% if name == "3D-printed case" %}See the <a href="{{ url_for('print_files') }}">3D Print</a> page for the files and settings.{% else %}{{ notes }}{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2 id="pi">Building on a Raspberry Pi instead</h2>
+<p>The same faces run on a Raspberry Pi. It's the quickest route if you already have one, but calendar sync and updates over Wi-Fi are ESP32 features. Keep the panel from the list above, then swap the ESP32-P4 kit for:</p>
+<table class="bom">
+  <thead><tr><th>Part</th><th>Notes</th></tr></thead>
+  <tbody>
+  {% for name, notes in pi_parts %}
+    <tr><td>{{ name }}</td><td>{{ notes }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2 id="tools">Tools you'll need</h2>
+<table class="bom">
+  <tbody>
+  {% for name, notes in tools %}
+    <tr><td>{{ name }}</td><td>{{ notes }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2 id="specs">What you end up with</h2>
+<dl class="rows">
+  {% for row in specs %}
+  <div class="row spec-row"><dt class="eyebrow row-key">{{ row[0] }}</dt><dd class="row-val">{% if row[2] %}<a href="{{ row[2] }}">{{ row[1] }}</a>{% else %}{{ row[1] }}{% endif %}</dd></div>
+  {% endfor %}
+</dl>
+{% endblock %}

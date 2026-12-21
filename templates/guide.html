@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="wrap guide">
+  <header class="guide-head">
+    {% for s in build_steps if s.endpoint == request.endpoint %}
+    <span class="eyebrow">Step {{ build_steps.index(s) + 1 }} of {{ build_steps|length }}</span>
+    {% endfor %}
+    <h1>{% block heading %}{% endblock %}</h1>
+    <p class="lead">{% block intro %}{% endblock %}</p>
+  </header>
+
+  {% block guide %}{% endblock %}
+
+  <nav class="pager" aria-label="Build guide">
+    {% for s in build_steps if s.endpoint == request.endpoint %}
+      {% set i = build_steps.index(s) %}
+      {% if i > 0 %}{% set p = build_steps[i - 1] %}
+      <a href="{{ url_for(p.endpoint) }}"><span>← Previous</span><strong>{{ p.title }}</strong></a>
+      {% else %}
+      <a href="{{ url_for('home') }}#build"><span>← Overview</span><strong>The build</strong></a>
+      {% endif %}
+      {% if i + 1 < build_steps|length %}{% set n = build_steps[i + 1] %}
+      <a class="next" href="{{ url_for(n.endpoint) }}"><span>Next →</span><strong>{{ n.title }}</strong></a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+</article>
+{% endblock %}

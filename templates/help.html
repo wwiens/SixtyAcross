@@ -1,0 +1,45 @@
+{% extends "guide.html" %}
+{% block title %}Troubleshooting and FAQ · Sixty Across{% endblock %}
+{% block heading %}Troubleshooting{% endblock %}
+{% block intro %}Fixes for the snags people run into most, then answers to the questions they ask.{% endblock %}
+
+{% block guide %}
+<h2 id="flashing">Flashing</h2>
+<h3>The board won't connect</h3>
+<p>Use the USB-C port labelled <b>UART programming</b> and a data cable, not a charge-only one. Then hold <b>BOOT</b>, press <b>RESET</b>, release BOOT and flash again.</p>
+<h3>It builds but won't start, or the flash tool mentions v3.x</h3>
+<p>Your chip is a newer revision. Replace the two <code>CONFIG_ESP32P4_*REV*</code> lines in <code>sdkconfig.defaults</code> with the v3 settings, delete <code>sdkconfig</code> and build again.</p>
+
+<h2 id="screen">Screen and touch</h2>
+<h3>The screen stays blank</h3>
+<p>Unplug the power and reseat the ribbon cable at both ends, square and all the way in, with both latches closed flat. Make sure the supply can deliver 2 A: the panel alone needs at least 0.43 A.</p>
+<h3>The picture or touch is the wrong way round on a Raspberry Pi</h3>
+<p>Reinstall with <code>ROTATE=270 ./install.sh</code> to turn the screen 180°. If touches land in the wrong place, add <code>--touch-flip-x</code>, <code>--touch-flip-y</code> or <code>--touch-swap</code> to the <code>ExecStart</code> line in <code>/etc/systemd/system/linealtime.service</code>, then run <code>sudo systemctl daemon-reload &amp;&amp; sudo systemctl restart linealtime</code>.</p>
+
+<h2 id="wifi">Wi-Fi and calendars</h2>
+<h3>It can't find my network</h3>
+<p>The clock only joins 2.4 GHz Wi-Fi. Check that your router has its 2.4 GHz network turned on.</p>
+<h3>Downloads stall or calendars fail now and then</h3>
+<p>Update the board's Wi-Fi chip once with the firmware from the repository's <code>cpfw/</code> folder. See <a href="{{ url_for('code') }}#c6">Update the Wi-Fi chip once</a>.</p>
+<h3>A calendar says "Not allowed"</h3>
+<p>You've pasted the calendar's public address. Copy the <b>Secret address in iCal format</b> instead, from Google Calendar's settings on a computer. Google's phone app doesn't show it.</p>
+<h3>Some events are missing</h3>
+<p>All-day events aren't shown. Titles also lose accents and emoji, because the clock's fonts are ASCII.</p>
+
+<h2 id="updates">Updates</h2>
+<h3>An update went back to the old version</h3>
+<p>A new version runs on trial for 30 seconds and must rejoin Wi-Fi within 3 minutes. Opening the serial monitor resets the board, which counts as a failure, so don't attach it during the trial. The Software screen says when a rollback happened.</p>
+<h3>My clock won't take an update over Wi-Fi</h3>
+<p>A clock running firmware from when this project was called Clockline only accepts files with that name. Flash it once over USB with <code>idf.py -p PORT flash</code>. Wi-Fi, calendars and settings are kept, and updates over Wi-Fi work from then on.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<dl class="faq">
+  {% for q, a in faq %}
+  <dt>{{ q }}</dt>
+  <dd>{{ a }}</dd>
+  {% endfor %}
+</dl>
+
+<h2 id="more">Still stuck?</h2>
+<p>Open an issue on <a href="{{ site.repo_url }}/issues">GitHub</a> with what you tried and what the screen or serial monitor shows.</p>
+{% endblock %}

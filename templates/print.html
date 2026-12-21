@@ -1,0 +1,43 @@
+{% extends "guide.html" %}
+{% block title %}3D print files · Sixty Across{% endblock %}
+{% block heading %}Print the case{% endblock %}
+{% block intro %}The case holds the panel and the board together and stands the clock up on a desk or a nightstand.{% endblock %}
+
+{% block guide %}
+<h2 id="files">Download the files</h2>
+{% if files %}
+<table class="bom">
+  <thead><tr><th>Part</th><th>File</th><th>How to print it</th></tr></thead>
+  <tbody>
+  {% for name, file, notes in files %}
+    <tr>
+      <td>{{ name }}</td>
+      <td><a href="{{ url_for('static', filename='print/' ~ file) }}" download>{{ file }}</a></td>
+      <td>{{ notes }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="callout callout-soon">
+  <strong>The case files are coming soon</strong>
+  They'll be published here, with a list of the screws and fittings they need. You can flash the code and run the clock on the bench in the meantime.
+</div>
+{% endif %}
+
+<h2 id="settings">Print settings</h2>
+<p>These settings suit most printers. Follow the notes for each part where they differ.</p>
+<dl class="rows">
+  <div class="row spec-row"><dt class="eyebrow row-key">Material</dt><dd class="row-val">PLA or PETG. PETG copes better with a warm, sunny windowsill.</dd></div>
+  <div class="row spec-row"><dt class="eyebrow row-key">Layer height</dt><dd class="row-val">0.2 mm</dd></div>
+  <div class="row spec-row"><dt class="eyebrow row-key">Walls</dt><dd class="row-val">3 perimeters, for strong screw holes</dd></div>
+  <div class="row spec-row"><dt class="eyebrow row-key">Infill</dt><dd class="row-val">15 to 20 %</dd></div>
+  <div class="row spec-row"><dt class="eyebrow row-key">Colour</dt><dd class="row-val">A dark, matte colour around the screen keeps the frame from reflecting into it</dd></div>
+</dl>
+
+<h2 id="bed">Check your print bed</h2>
+<p>The panel is long and thin. Before you slice, check that the longest part fits your print bed, laid flat or on the diagonal.</p>
+
+<h2 id="service">No printer?</h2>
+<p>Any online 3D printing service, or a library or makerspace near you, can print the files. Ask for PLA or PETG with the settings above.</p>
+{% endblock %}

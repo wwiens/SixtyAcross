@@ -7,14 +7,14 @@
 <!-- HERO -->
 <section id="top" class="wrap hero">
   <div class="hero-copy">
-    <span class="eyebrow">An 8.8-inch day clock</span>
-    <h1 class="hero-h1">See the whole day,<br><em>not just the time.</em></h1>
+    <span class="eyebrow">A DIY project</span>
+    <h1 class="hero-h1">Build a clock that shows<br><em>the whole day.</em></h1>
   </div>
   <div class="hero-intro stack">
-    <p class="lead">Sixty Across lays out your schedule from morning to midnight. See where you are in your day and how long you have until the next event.</p>
+    <p class="lead">Sixty Across is an 8.8-inch desk clock you make yourself. It lays out your schedule from morning to midnight, so you see where you are in the day and how long until what's next. The parts list, code, 3D print files and every step are here.</p>
     <div class="actions">
-      <a href="/faces" class="btn btn-primary">Browse faces →</a>
-      <a href="/firmware" class="btn btn-secondary">Get firmware</a>
+      <a href="{{ url_for('parts') }}" class="btn btn-primary">Start building →</a>
+      <a href="{{ site.repo_url }}" class="btn btn-secondary">Get the code</a>
     </div>
   </div>
 </section>
@@ -89,32 +89,24 @@
   </div>
 </section>
 
-<section id="downloads" class="section wrap">
-  <div class="library-feature split split-center">
-    <div class="stack split-a">
-      <span class="eyebrow">Face library</span>
-      <h2 class="h2">Find a face for your day.</h2>
-      <p class="body-lg muted">Choose a design and send it to your clock over Wi-Fi. Switch between your favorites with a swipe.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/faces">Browse all faces →</a>
-      </div>
+<!-- THE BUILD -->
+<section id="build" class="section wrap">
+  <div class="section-head split-head">
+    <div class="stack narrow">
+      <span class="eyebrow">The build</span>
+      <h2 class="h2">Five steps, no soldering.</h2>
     </div>
-    <div class="library-examples split-b-wide">
-      <div class="example-picker" role="group" aria-label="Preview downloadable faces">
-        {% for name, file, description in featured %}
-        <button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-example="{{ loop.index0 }}">{{ name }}</button>
-        {% endfor %}
-      </div>
-      {% for name, file, description in featured %}
-      <figure class="figure" data-feature{% if not loop.first %} hidden{% endif %}>
-        {{ screen(file, name, "screen-sm") }}
-        <figcaption>
-          <span class="fig-text">{{ description }}</span>
-          <a href="/faces#{{ name|lower }}">Get {{ name }} ↗</a>
-        </figcaption>
-      </figure>
-      {% endfor %}
-    </div>
+    <p class="muted side-note">Two off-the-shelf Waveshare boards, open-source code and a printed case. If you've flashed a microcontroller before, it's an afternoon.</p>
+  </div>
+  <div class="grid-5 build-steps">
+    {% for s in build_steps %}
+    <a class="card card-sm build-step" href="{{ url_for(s.endpoint) }}">
+      <span class="step-num"></span>
+      <span class="card-title">{{ s.title }}</span>
+      <span class="card-text">{{ s.text }}</span>
+      <span class="more">Read the guide →</span>
+    </a>
+    {% endfor %}
   </div>
 </section>
 
@@ -123,9 +115,9 @@
   <div class="section-head split-head">
     <div class="stack narrow">
       <span class="eyebrow">The faces</span>
-      <h2 class="h2">Eleven built-in faces. Room for eleven more.</h2>
+      <h2 class="h2">Eleven faces to swipe between.</h2>
     </div>
-    <p class="muted side-note">Swipe between the built-in designs or add a <a href="/faces">downloadable face</a>. Older clocks have three custom slots until the <a href="/firmware#storage">USB storage upgrade</a>.</p>
+    <p class="muted side-note">Every face shows today's events and reminders. They're all in the code, so you can change them or draw your own.</p>
   </div>
   <div class="grid grid-2 faces-grid">
     {% for f in faces %}
@@ -224,7 +216,7 @@
     </div>
     <div class="card card-lg">
       <span class="eyebrow">Updates over Wi-Fi</span>
-      <span class="card-title-lg"><a href="/firmware">Install a firmware update.</a></span>
+      <span class="card-title-lg"><a href="{{ url_for('code') }}#updates">Update it from your computer.</a></span>
       <span class="card-text-lg">A new version runs on trial first. If it doesn't start properly or can't reconnect to Wi-Fi within three minutes, the clock goes back to the last good version on its own.</span>
       <span class="status-ok"><span class="status-dot"></span>Automatic rollback</span>
     </div>
@@ -262,7 +254,7 @@
 <section id="specs" class="section wrap">
   <div class="stack section-head specs-head">
     <span class="eyebrow">Hardware and specs</span>
-    <h2 class="h2">Two off-the-shelf parts.</h2>
+    <h2 class="h2">Two off-the-shelf parts. <a href="{{ url_for('parts') }}" class="h2-link">See the parts list →</a></h2>
   </div>
   <dl class="grid grid-2 specs">
     {% for row in specs %}
@@ -280,10 +272,10 @@
     <div class="cta-body">
       <div class="stack narrow">
         <h2 class="cta-title">Time, laid out.</h2>
-        <p class="body-lg muted">Build one from a Waveshare 8.8-inch panel and an ESP32-P4 kit.{% if site.cta_text %} {{ site.cta_text }}{% endif %}</p>
+        <p class="body-lg muted">Build one from a Waveshare 8.8-inch panel, an ESP32-P4 kit and a printed case.</p>
       </div>
       <div class="actions">
-        <a href="/firmware" class="btn btn-primary">Get firmware</a>
+        <a href="{{ url_for('parts') }}" class="btn btn-primary">Start building →</a>
         {% if site.repo_url %}<a href="{{ site.repo_url }}" class="btn btn-tertiary">View on GitHub</a>{% endif %}
       </div>
     </div>

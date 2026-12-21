@@ -6,23 +6,31 @@ touching the templates.
 
 SITE = {
     "name": "Sixty Across",
-    "tagline": "Your day, at a glance",
+    "tagline": "A clock you build yourself",
     "description": (
-        "Sixty Across lays your day out as a line, morning to midnight, with your "
-        "schedule on it. An 8.8-inch day clock for the desk, shelf or nightstand."
+        "Sixty Across is a DIY desk clock that lays your day out as a line, morning to "
+        "midnight, with your calendar on it. Every part, file and step to build one is here."
     ),
-    # Open questions from the brief: set these once decided.
-    # When None, the CTA text/button falls back or is hidden.
-    "cta_text": None,  # e.g. "Kits ship in March. $149 including the panel."
     "repo_url": "https://github.com/wwiens/linealtime",
+    "license_url": "https://github.com/wwiens/linealtime/blob/main/LICENSE",
 }
 
-NAV = [("home", "Home"), ("library", "Faces"), ("firmware", "Firmware")]
+# The build guide, in the order you work through it. Old /faces and /firmware
+# URLs still work for clocks already out there, but are no longer linked.
+NAV = [("parts", "Parts"), ("code", "Code"), ("print_files", "3D Print"),
+       ("assembly", "Assembly"), ("help", "Help")]
 
-FEATURED = [
-    ("Vesper", "vesper.png", "Brass trim, a walnut case and a live seconds dial."),
-    ("Stillwater", "stillwater.png", "A landscape with a moving reflection."),
-    ("Marantz", "marantz.png", "A receiver with a tuning needle that follows the time."),
+BUILD_STEPS = [
+    {"endpoint": "parts", "title": "Get the parts",
+     "text": "Two off-the-shelf Waveshare boards, a USB-C supply and a handful of screws."},
+    {"endpoint": "code", "title": "Flash the code",
+     "text": "Flash the open-source firmware over USB, join Wi-Fi and link your calendars."},
+    {"endpoint": "print_files", "title": "Print the case",
+     "text": "Download the case files and print them in PLA or PETG."},
+    {"endpoint": "assembly", "title": "Put it together",
+     "text": "Connect the panel, fit everything in the case and close it up."},
+    {"endpoint": "help", "title": "Troubleshoot",
+     "text": "Fixes for the common snags, and answers to the questions people ask."},
 ]
 
 # Built-in day faces in swipe order, then Nightstand.
@@ -111,8 +119,8 @@ GESTURES = [
 ]
 
 PRIVACY = [
-    ("Face transfers", "Your clock address and pairing code stay in your browser and on your local network. When you replace a face over a paired connection, this browser keeps a backup."),
-    ("Clock talks to", "Your local network, a time server and the Google calendars you connect. Paired face transfers stay on your Wi-Fi."),
+    ("No account", "There's no app, no sign-up and no cloud service. You set the clock up on its own touchscreen."),
+    ("Clock talks to", "Your local network, a time server and the Google calendars you connect. Nothing else."),
     (
         "Your link",
         "Your calendar’s private link is stored only on the clock. It’s never shown on screen, "
@@ -130,5 +138,66 @@ SPECS = [
     ("Calendars", "Up to 3 Google calendars, by private iCal link"),
     ("Updates", "Over Wi-Fi with automatic rollback"),
     ("Software", "Built with LVGL"),
-    ("Source", "Sixty Across on GitHub", "https://github.com/wwiens/linealtime"),
+    ("Source", "Open source on GitHub (MIT license)", "https://github.com/wwiens/linealtime"),
 ]
+
+WAVESHARE_PANEL = "https://www.waveshare.com/wiki/8.8-DSI-TOUCH-A"
+WAVESHARE_BOARD = "https://docs.waveshare.com/ESP32-P4-Module-DEV-KIT"
+
+# Bill of materials for the recommended ESP32-P4 build.
+# (part, qty, notes, link or None). "To be confirmed" rows depend on the case design.
+PARTS = [
+    ("Waveshare 8.8-DSI-TOUCH-A", "1",
+     "The 8.8-inch, 480 × 1920 MIPI-DSI touch panel, used sideways. Check that a DSI ribbon "
+     "cable for your board is in the box.", WAVESHARE_PANEL),
+    ("Waveshare ESP32-P4-Module-DEV-KIT", "1",
+     "The version with 16 MB flash and 32 MB PSRAM. Wi-Fi comes from its on-board ESP32-C6.",
+     WAVESHARE_BOARD),
+    ("USB-C power supply, 5 V", "1",
+     "It powers the board and the panel together. The panel alone draws at least 0.43 A, "
+     "so use one rated 2 A or more.", None),
+    ("USB-C data cable", "1",
+     "For flashing from your computer. A charge-only cable won't work.", None),
+    ("3D-printed case", "1 set", "See the 3D Print page for the files and settings.", None),
+    ("Case screws and fittings", "To be confirmed", "Listed with the case files.", None),
+]
+
+PI_PARTS = [
+    ("Raspberry Pi 3B+ or 4", "Instead of the ESP32-P4 kit. The Pi Zero 2 W has no DSI connector."),
+    ("microSD card, 8 GB or more", "With Raspberry Pi OS Lite."),
+    ("2 female-to-female jumper wires", "For 5 V and GND from the GPIO header to the panel."),
+    ("Raspberry Pi power supply", "The official one, or another that can run the panel as well."),
+]
+
+TOOLS = [
+    ("A computer", "Mac, Linux or Windows, with ESP-IDF 5.5 installed to build and flash the firmware."),
+    ("A 3D printer", "Or a print service. PLA or PETG both work."),
+    ("Small Phillips screwdriver", "For the board and case screws."),
+    ("A plastic spudger or fingernail", "To open and close the ribbon cable latches without cracking them."),
+]
+
+# Questions people ask before and after building one.
+FAQ = [
+    ("How hard is it to build?",
+     "If you've flashed a microcontroller before, it's an afternoon. There's no soldering: the panel "
+     "connects with one ribbon cable, and the rest is screws."),
+    ("ESP32-P4 or Raspberry Pi?",
+     "The ESP32-P4 kit is the full clock: Wi-Fi setup on the touchscreen, Google calendars and updates "
+     "over Wi-Fi with automatic rollback. The Pi runs the same faces and is quicker to set up if you "
+     "already have one, but it has no calendar sync or Wi-Fi updates."),
+    ("Does it make any sound?",
+     "No. The alarm is visual: the screen goes to full brightness and says Good morning."),
+    ("Does it run on batteries?", "No. It runs from a USB-C supply and is meant to stay plugged in."),
+    ("Which calendars does it support?",
+     "Up to three Google calendars, using each one's secret iCal address. All-day events aren't shown, "
+     "and titles lose accents and emoji because the fonts are ASCII."),
+    ("Does it need an account or an app?",
+     "No. Everything is set up on the clock's own touchscreen, or from a page the clock serves on your Wi-Fi."),
+    ("Can I change the code?",
+     "Yes. It's C with LVGL 9.3, under the MIT license. You can render every screen on a Mac or Linux "
+     "computer without any hardware while you work on it."),
+]
+
+# Case files, served from static/print/. Add a row per file once they're ready:
+# ("Front bezel", "front-bezel.3mf", "Print face down. No supports.")
+PRINT_FILES = []

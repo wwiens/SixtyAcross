@@ -1,0 +1,65 @@
+{% extends "guide.html" %}
+{% from "screens.html" import screen %}
+{% block title %}Code · Sixty Across{% endblock %}
+{% block heading %}Flash the code{% endblock %}
+{% block intro %}The clock's software is open source: C with LVGL 9.3, under the MIT license. Flash it before anything goes in the case, so you can test the panel on the bench.{% endblock %}
+
+{% block guide %}
+<h2 id="get">Get the code</h2>
+<p>Everything is in one repository on <a href="{{ site.repo_url }}">GitHub</a>.</p>
+<pre><code>git clone {{ site.repo_url }}.git
+cd linealtime</code></pre>
+<p>The same UI code runs on the ESP32-P4 and the Raspberry Pi, and you can render every screen on a Mac or Linux computer with no hardware at all. The repository's README explains how.</p>
+
+<h2 id="esp32">Flash the ESP32-P4</h2>
+<ol class="steps">
+  <li><strong>Install ESP-IDF 5.5</strong>Follow Espressif's <a href="https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32p4/get-started/">getting started guide for the ESP32-P4</a>, then activate it in your terminal.</li>
+  <li><strong>Connect the panel</strong>With the power off, connect the panel to the board's MIPI-DSI port, as in the <a href="{{ links.panel }}">Waveshare panel guide</a>. Lay them flat on the desk for now. The <a href="{{ url_for('assembly') }}#connect">assembly guide</a> covers the ribbon cable.</li>
+  <li><strong>Plug in over USB</strong>Use the USB-C port labelled <b>UART programming</b>. Note the board's serial port, such as <code>/dev/cu.usbserial-…</code> on a Mac or <code>COM3</code> on Windows.</li>
+  <li><strong>Build and flash</strong>Replace <code>PORT</code> with the serial port:
+<pre><code>idf.py set-target esp32p4
+idf.py build
+idf.py -p PORT flash monitor</code></pre>
+    If the board doesn't connect, hold <b>BOOT</b>, press <b>RESET</b>, release BOOT and try again.</li>
+  <li><strong>Check it on the bench</strong>The panel should light up with a welcome page. Swipe through it to make sure touch works across the whole screen before you put it in the case.</li>
+</ol>
+
+<div class="callout">
+  <strong>Check the chip revision</strong>
+  The code builds for ESP32-P4 revision v1.x. The flash tool prints the revision when it connects. If it says v3.x, replace the two <code>CONFIG_ESP32P4_*REV*</code> lines in <code>sdkconfig.defaults</code> with the v3 settings, delete <code>sdkconfig</code> and build again.
+</div>
+
+<h3 id="c6">Update the Wi-Fi chip once</h3>
+<p>The board's ESP32-C6 Wi-Fi chip ships with old firmware that can stall during large downloads. The <code>cpfw/</code> folder in the repository builds a matching version. With <code>cpfw/coprocessor.bin</code> in place, the clock's build includes it and installs it on the next start. A new board needs this once.</p>
+
+<h2 id="setup">First start</h2>
+<p>On first start the clock walks you through setup on its own screen: a welcome page, nearby Wi-Fi networks (2.4 GHz), a password keyboard and a time zone picker. If something fails, it says why and offers the next step. You can also set the time by hand and skip Wi-Fi, but without Wi-Fi the time is lost on restart.</p>
+{{ screen("00a_wifi_welcome.png", "The welcome screen on first start") }}
+
+<h3 id="calendars">Link your calendars</h3>
+<ol>
+  <li>On the clock, swipe up for Settings and open <b>Calendar</b>. While that screen is open, the clock serves a setup page at the address it shows, with a QR code for your phone.</li>
+  <li>In Google Calendar on a computer, open Settings, pick the calendar, choose <i>Integrate calendar</i> and copy the <b>Secret address in iCal format</b>.</li>
+  <li>Open the clock's page, paste the address and pick a colour. You can link up to three.</li>
+</ol>
+<p>The clock downloads each calendar every 15 minutes. The secret address stays on the clock: it's never shown on screen, logged or sent back by the setup page.</p>
+
+<h2 id="pi">Install on a Raspberry Pi</h2>
+<p>On the Pi the time comes from the system, so there's no Set time screen, and Wi-Fi is the Pi's own.</p>
+<ol class="steps">
+  <li><strong>Connect the panel</strong>With the Pi off, connect the DSI ribbon to the DSI port, and 5 V and GND from the GPIO header to the panel, as on the <a href="{{ links.panel }}">Waveshare page</a>.</li>
+  <li><strong>Copy the code</strong>From the folder that holds <code>linealtime</code>, leaving out the large build folders:
+<pre><code>rsync -av --exclude build --exclude managed_components --exclude preview linealtime pi@PI-ADDRESS:~</code></pre></li>
+  <li><strong>Install</strong>On the Pi. The first build takes 10 to 15 minutes on a 3B+:
+<pre><code>cd ~/linealtime/linux
+./install.sh --setup-display
+sudo reboot</code></pre>
+    After the reboot the clock starts on its own.</li>
+  <li><strong>Check the time zone</strong><code>install.sh</code> prints it. To change it: <code>sudo timedatectl set-timezone America/Chicago</code>.</li>
+</ol>
+
+<h2 id="updates">Updates over Wi-Fi</h2>
+<p>On the ESP32-P4 you only need USB once. After that, build a new version with <code>idf.py build</code>, open Settings → <b>Software</b> on the clock, and either open the update page it shows and pick <code>build/linealtime.bin</code>, or send it from your computer:</p>
+<pre><code>tools/send_update.sh CLOCK-ADDRESS</code></pre>
+<p>A new version runs on trial. If it crashes, restarts or can't rejoin Wi-Fi within 3 minutes, the clock goes back to the previous version on its own.</p>
+{% endblock %}

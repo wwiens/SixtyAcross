@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Sixty Across — see the whole day, not just the time{% endblock %}</title>
+  <title>{% block title %}Sixty Across — build a clock that shows the whole day{% endblock %}</title>
   <meta name="description" content="{{ site.description }}">
   <meta property="og:title" content="{{ self.title() }}">
   <meta property="og:description" content="{{ site.description }}">
@@ -21,7 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/downloads.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/guide.css') }}">
+  {% block head %}{% endblock %}
 </head>
 {% macro brand(width, height) -%}
   <a href="{{ url_for('home') }}" class="wordmark">
@@ -51,11 +52,12 @@
   <footer class="wrap site-footer">
     {{ brand(140, 36) }}
     <nav aria-label="More from Sixty Across">
-      <a href="/#privacy">Privacy</a>
-      <a href="/firmware">Firmware</a>
-      <a href="/faces">Faces</a>
+      <a href="{{ url_for('home') }}#build">The build</a>
+      <a href="{{ url_for('help') }}#faq">FAQ</a>
+      <a href="{{ url_for('home') }}#privacy">Privacy</a>
+      <a href="{{ site.repo_url }}">GitHub</a>
     </nav>
-    <span class="face-label">{% if site.repo_url %}<a href="{{ site.repo_url }}" class="footer-link">GitHub</a> · {% endif %}{{ site.tagline }} · Fonts under the SIL Open Font License</span>
+    <span class="face-label">{{ site.tagline }} · Code under the <a href="{{ site.license_url }}" class="footer-link">MIT license</a> · Fonts under the SIL Open Font License</span>
   </footer>
 
   {% block scripts %}{% endblock %}

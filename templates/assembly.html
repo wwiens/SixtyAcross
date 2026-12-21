@@ -1,0 +1,44 @@
+{% extends "guide.html" %}
+{% from "screens.html" import screen %}
+{% block title %}Assembly guide · Sixty Across{% endblock %}
+{% block heading %}Put it together{% endblock %}
+{% block intro %}Plan on about an hour. There's no soldering, just one ribbon cable and a handful of screws.{% endblock %}
+
+{% block guide %}
+<div class="callout">
+  <strong>Flash and test first</strong>
+  Make sure the clock starts and the touchscreen responds across the whole panel before anything goes in the case. Follow <a href="{{ url_for('code') }}">Flash the code</a> if you haven't yet.
+</div>
+
+<h2 id="prepare">Before you start</h2>
+<ul>
+  <li>Unplug the power. Never connect or disconnect the ribbon cable with the board powered.</li>
+  <li>Work on a clean, soft surface so the glass isn't scratched. Leave the panel's protective film on until the end.</li>
+  <li>Clean any support material and stringing off the printed parts, and check that the panel sits flat in the front of the case without forcing it.</li>
+</ul>
+
+<h2 id="connect">Connect the panel</h2>
+<ol class="steps">
+  <li><strong>Open the latches</strong>Gently lift the locking flap on the panel's connector and on the board's MIPI-DSI connector. Lift them with a fingernail or a plastic spudger, not metal.</li>
+  <li><strong>Insert the ribbon</strong>Slide the DSI ribbon cable squarely into each connector, all the way in, with the contacts facing the way the <a href="{{ links.panel }}">Waveshare panel guide</a> shows. A crooked cable is the most common reason for a blank screen.</li>
+  <li><strong>Close the latches</strong>Press each flap down until it's flat. Tug the cable very lightly: it shouldn't move.</li>
+  <li><strong>Power on and check</strong>Plug in USB-C. The clock should start and respond to touch. If it doesn't, unplug it and reseat the cable before you go on.</li>
+</ol>
+<p>On a Raspberry Pi, also connect 5 V and GND from the GPIO header to the panel with two jumper wires, as on the Waveshare page.</p>
+
+<h2 id="case">Fit it in the case</h2>
+<ol class="steps">
+  <li><strong>Seat the panel</strong>Lay the front of the case face down and drop the panel into it, screen side down. Route the ribbon cable toward the board's position without folding it sharply.</li>
+  <li><strong>Mount the board</strong>Fix the ESP32-P4 board in place behind the panel with its USB-C port lined up with the opening in the case.</li>
+  <li><strong>Close the back</strong>Fit the back cover and screw it down. Don't over-tighten the screws into printed plastic.</li>
+  <li><strong>Stand it up</strong>Peel off the protective film, plug in the USB-C supply and stand the clock where you want it.</li>
+</ol>
+<div class="callout callout-soon">
+  <strong>Case details are on the way</strong>
+  The screw sizes and photos for each step will be added with the <a href="{{ url_for('print_files') }}">case files</a>.
+</div>
+
+<h2 id="done">You're done</h2>
+<p>Swipe left and right to change faces, swipe up for Settings and press and hold any face for the focus timer. <a href="{{ url_for('code') }}#setup">Join Wi-Fi and link your calendars</a> if you haven't already.</p>
+{{ screen("03_spectrum.png", "The Spectrum Ruler face with the day's events underneath") }}
+{% endblock %}

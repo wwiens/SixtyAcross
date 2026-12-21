@@ -1,4 +1,9 @@
-"""Public WSGI app. Run python app.py for the loopback-only personal library."""
+"""Sixty Across: a static DIY build guide.
+
+The /faces and /firmware routes below are no longer linked from the site. They stay
+so clocks and bookmarks from before the redesign keep working. Run python app.py for
+the loopback-only personal library.
+"""
 import json
 import os
 from pathlib import Path
@@ -26,11 +31,17 @@ def local_items():
     return []
 
 
+LEGACY = ("/faces", "/firmware")
+
+
 @app.after_request
 def protect_local(response):
     if app.config.get("PERSONAL_LIBRARY") and request.path.startswith("/faces"):
         response.headers["Cache-Control"] = "private, no-store"
         response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
+    if request.path.startswith(LEGACY):
+        # Still served for existing clocks, but kept out of search results.
+        response.headers["X-Robots-Tag"] = "noindex"
     return response
 
 
@@ -83,13 +94,45 @@ def home():
     return render_template(
         "index.html",
         faces=content.FACES[:-1],
-        featured=content.FEATURED,
+        build_steps=content.BUILD_STEPS,
         hero_faces=content.FACES[: content.HERO_FACE_COUNT],
         calendar_steps=content.CALENDAR_STEPS,
         gestures=content.GESTURES,
         privacy=content.PRIVACY,
         specs=content.SPECS,
     )
+
+
+@app.route("/parts")
+def parts():
+    return render_template("parts.html", parts=content.PARTS, pi_parts=content.PI_PARTS,
+                           tools=content.TOOLS, specs=content.SPECS)
+
+
+@app.route("/code")
+def code():
+    return render_template("code.html")
+
+
+@app.route("/print")
+def print_files():
+    return render_template("print.html", files=content.PRINT_FILES)
+
+
+@app.route("/assembly")
+def assembly():
+    return render_template("assembly.html")
+
+
+@app.route("/help")
+def help():
+    return render_template("help.html", faq=content.FAQ)
+
+
+@app.context_processor
+def inject_guide():
+    return {"build_steps": content.BUILD_STEPS, "links": {
+        "panel": content.WAVESHARE_PANEL, "board": content.WAVESHARE_BOARD}}
 
 
 @app.route("/favicon.ico")

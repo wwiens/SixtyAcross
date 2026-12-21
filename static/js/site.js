@@ -57,15 +57,6 @@
   };
   playback(playing);
 
-  const examples = document.querySelectorAll("[data-example]");
-  const features = document.querySelectorAll("[data-feature]");
-  examples.forEach((button, i) => button.onclick = () => {
-    examples.forEach((option, j) => {
-      option.setAttribute("aria-pressed", String(i === j));
-      features[j].hidden = i !== j;
-    });
-  });
-
   const slider = $("[data-time-slider]");
   const live = $("[data-live]");
   const bars = document.querySelectorAll("[data-bars] .bar");
