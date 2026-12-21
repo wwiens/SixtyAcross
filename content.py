@@ -11,7 +11,7 @@ SITE = {
         "Sixty Across is a DIY desk clock that lays your day out as a line, morning to "
         "midnight, with your calendar on it. Every part, file and step to build one is here."
     ),
-    "repo_url": "https://github.com/wwiens/linealtime",
+    "repo_url": "https://github.com/wwiens/SixtyAcross",
     "license_url": "https://github.com/wwiens/linealtime/blob/main/LICENSE",
 }
 
@@ -138,7 +138,7 @@ SPECS = [
     ("Calendars", "Up to 3 Google calendars, by private iCal link"),
     ("Updates", "Over Wi-Fi with automatic rollback"),
     ("Software", "Built with LVGL"),
-    ("Source", "Open source on GitHub (MIT license)", "https://github.com/wwiens/linealtime"),
+    ("Source", "Open source on GitHub (MIT license)", "https://github.com/wwiens/SixtyAcross"),
 ]
 
 WAVESHARE_PANEL = "https://www.waveshare.com/wiki/8.8-DSI-TOUCH-A"

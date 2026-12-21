@@ -8,7 +8,7 @@
 <h2 id="get">Get the code</h2>
 <p>Everything is in one repository on <a href="{{ site.repo_url }}">GitHub</a>.</p>
 <pre><code>git clone {{ site.repo_url }}.git
-cd linealtime</code></pre>
+cd SixtyAcross</code></pre>
 <p>The same UI code runs on the ESP32-P4 and the Raspberry Pi, and you can render every screen on a Mac or Linux computer with no hardware at all. The repository's README explains how.</p>
 
 <h2 id="esp32">Flash the ESP32-P4</h2>
@@ -48,10 +48,10 @@ idf.py -p PORT flash monitor</code></pre>
 <p>On the Pi the time comes from the system, so there's no Set time screen, and Wi-Fi is the Pi's own.</p>
 <ol class="steps">
   <li><strong>Connect the panel</strong>With the Pi off, connect the DSI ribbon to the DSI port, and 5 V and GND from the GPIO header to the panel, as on the <a href="{{ links.panel }}">Waveshare page</a>.</li>
-  <li><strong>Copy the code</strong>From the folder that holds <code>linealtime</code>, leaving out the large build folders:
-<pre><code>rsync -av --exclude build --exclude managed_components --exclude preview linealtime pi@PI-ADDRESS:~</code></pre></li>
+  <li><strong>Copy the code</strong>From the folder that holds <code>SixtyAcross</code>, leaving out the large build folders:
+<pre><code>rsync -av --exclude build --exclude managed_components --exclude preview SixtyAcross pi@PI-ADDRESS:~</code></pre></li>
   <li><strong>Install</strong>On the Pi. The first build takes 10 to 15 minutes on a 3B+:
-<pre><code>cd ~/linealtime/linux
+<pre><code>cd ~/SixtyAcross/linux
 ./install.sh --setup-display
 sudo reboot</code></pre>
     After the reboot the clock starts on its own.</li>
